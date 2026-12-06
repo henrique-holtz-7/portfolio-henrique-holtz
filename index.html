@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Henrique Holtz | Structured Credit · DCM · Risk &amp; Regulation</title>
+<meta name="description" content="Henrique Holtz: Structured Credit, DCM e Risk & Regulation. FIDCs, FIM 95, notas comerciais, Project Finance e regulação bancária.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e15; --surface:#10151f; --rule:#1f2735; --rule-2:#2c3647;
+    --text:#e9e6df; --text-2:#a9b0bd; --muted:#6c7585; --gold:#b89a5e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{font-family:Inter,system-ui,sans-serif;font-weight:300;background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(10,14,21,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .mono{font-family:"EB Garamond",serif;font-size:21px}
+  .mono span{color:var(--gold)}
+  .nav-r{display:flex;align-items:center;gap:28px}
+  .nav-r a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2)}
+  .nav-r a:hover{color:var(--text)}
+  .lang{background:none;border:1px solid var(--rule-2);color:var(--text-2);font:400 11px Inter,sans-serif;letter-spacing:.14em;padding:6px 11px;cursor:pointer}
+  .lang:hover,.lang:focus-visible{border-color:var(--gold);color:var(--text)}
+
+  header{padding:112px 0 88px;border-bottom:1px solid var(--rule)}
+  .kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  h1{font-family:"EB Garamond",serif;font-weight:400;font-size:clamp(44px,7vw,80px);line-height:1.02;margin:22px 0 28px;letter-spacing:-.01em}
+  .lead{font-size:19px;color:var(--text-2);max-width:660px}
+  .lead strong{color:var(--text);font-weight:400}
+  .actions{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap}
+  .btn{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;padding:14px 22px;border:1px solid var(--rule-2);transition:all .2s}
+  .btn.solid{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .btn.solid:hover{background:var(--gold);border-color:var(--gold)}
+  .btn:not(.solid):hover{border-color:var(--gold);color:var(--gold)}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:76px;border-top:1px solid var(--rule)}
+  .kpi{padding:24px 24px 0 0}
+  .kpi + .kpi{padding-left:24px;border-left:1px solid var(--rule)}
+  .kpi b{display:block;font-family:"EB Garamond",serif;font-weight:400;font-size:clamp(28px,3.4vw,36px);line-height:1.1;white-space:nowrap}
+  .kpi span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+  section{padding:96px 0;border-bottom:1px solid var(--rule)}
+  .sec-head{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-bottom:48px;align-items:baseline}
+  .sec-num{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  h2{font-family:"EB Garamond",serif;font-weight:400;font-size:clamp(30px,4vw,40px);line-height:1.1}
+  .body-grid{display:grid;grid-template-columns:220px 1fr;gap:40px}
+
+  /* PILARES */
+  .about p{color:var(--text-2);font-size:17px;margin-bottom:18px;max-width:700px}
+  .about p strong{color:var(--text);font-weight:400}
+  .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:40px}
+  .pillar{background:var(--surface);padding:28px 24px}
+  .pillar h3{font-family:"EB Garamond",serif;font-weight:400;font-size:24px;margin-bottom:4px}
+  .pillar .where{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .pillar p{font-size:14.5px;color:var(--text-2);margin:0}
+
+  /* EXPERIÊNCIA */
+  .role{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:40px 0;border-top:1px solid var(--rule)}
+  .role:first-of-type{border-top:0;padding-top:0}
+  .when{font-size:13px;color:var(--muted);line-height:1.8}
+  .now{display:inline-block;margin-top:8px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:2px 8px}
+  .firm{font-family:"EB Garamond",serif;font-size:30px;line-height:1.15}
+  .title{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:6px 0 18px}
+  .sub{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:24px 0 10px}
+  .role ul{list-style:none}
+  .role li{position:relative;padding-left:22px;color:var(--text-2);margin-bottom:10px}
+  .role li::before{content:"";position:absolute;left:0;top:12px;width:10px;height:1px;background:var(--gold)}
+
+  .tombs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:8px}
+  .tomb{border:1px solid var(--rule-2);padding:22px 16px;text-align:center;background:var(--surface);display:flex;flex-direction:column;justify-content:space-between;min-height:150px}
+  .t-type{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .t-main{font-family:"EB Garamond",serif;font-size:22px;line-height:1.15;margin:12px 0}
+  .t-foot{font-size:11px;color:var(--gold);letter-spacing:.04em;border-top:1px solid var(--rule-2);padding-top:10px}
+
+  /* FORMAÇÃO */
+  .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+  .col h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;margin:0 0 6px}
+  .col h3 + .item{border-top:1px solid var(--rule)}
+  .col .gap{height:32px}
+  .item{padding:14px 0;border-bottom:1px solid var(--rule)}
+  .item b{display:block;font-weight:400;color:var(--text)}
+  .item span{font-size:14px;color:var(--muted)}
+
+  .contact{padding:120px 0}
+  .contact h2{font-size:clamp(36px,5vw,56px);margin:18px 0 20px}
+  .contact p{color:var(--text-2);max-width:580px}
+  footer{padding:28px 0;font-size:12px;color:var(--muted);letter-spacing:.06em}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  @media (max-width:860px){
+    .nav-r a{display:none}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .kpi,.kpi + .kpi{padding:20px 16px 0 0;border-left:0}
+    .sec-head,.body-grid,.role{grid-template-columns:1fr;gap:8px}
+    .body-grid > div:empty{display:none}
+    .pillars,.cols{grid-template-columns:1fr}
+    .wrap{padding:0 20px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="mono">H<span>.</span>Holtz</a>
+    <div class="nav-r">
+      <a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a>
+      <a href="#experiencia" data-pt="Experiência" data-en="Experience">Experiência</a>
+      <a href="#projetos" data-pt="Projetos" data-en="Projects">Projetos</a>
+      <a href="#formacao" data-pt="Formação" data-en="Education">Formação</a>
+      <a href="#contato" data-pt="Contato" data-en="Contact">Contato</a>
+      <button class="lang" id="langBtn" aria-label="Switch language">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Structured Credit · DCM · Risk &amp; Regulation</div>
+    <h1>Henrique Holtz</h1>
+    <p class="lead"
+       data-pt="Business Consultant na <strong>Management Solutions</strong>, implementando regulação de risco em banco de grande porte. Antes, estruturei <strong>FIDCs, FIM 95 e notas comerciais</strong> e apoiei captações acima de R$ 300 milhões na Involt Holding."
+       data-en="Business Consultant at <strong>Management Solutions</strong>, implementing risk regulation at a large Brazilian bank. Previously structured <strong>FIDCs, FIM 95 funds and commercial notes</strong> and supported fundraisings above R$ 300 million at Involt Holding.">Business Consultant na <strong>Management Solutions</strong>, implementando regulação de risco em banco de grande porte. Antes, estruturei <strong>FIDCs, FIM 95 e notas comerciais</strong> e apoiei captações acima de R$ 300 milhões na Involt Holding.</p>
+    <div class="actions">
+      <a class="btn solid" href="https://www.linkedin.com/in/henriqueholtz-93282a265" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="#contato" data-pt="Contato" data-en="Contact">Contato</a>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><b>R$ 300M+</b><span data-pt="Em emissões apoiadas" data-en="Issuances supported">Em emissões apoiadas</span></div>
+      <div class="kpi"><b>5</b><span data-pt="Veículos estruturados" data-en="Vehicles structured">Veículos estruturados</span></div>
+      <div class="kpi"><b>RC18</b><span data-pt="Regulação bancária" data-en="Bank regulation">Regulação bancária</span></div>
+      <div class="kpi"><b>FIDC</b><span data-pt="Certificação Anbima" data-en="Anbima certification">Certificação Anbima</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- 01 SOBRE -->
+<section id="sobre">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num" data-pt="01 — Sobre" data-en="01 — About">01 — Sobre</div>
+      <h2 data-pt="Crédito estruturado, mercado de capitais e regulação." data-en="Structured credit, capital markets and regulation.">Crédito estruturado, mercado de capitais e regulação.</h2>
+    </div>
+    <div class="body-grid about">
+      <div></div>
+      <div>
+        <p data-pt="Estudante de Administração na <strong>ESPM</strong>, com experiência dos dois lados do crédito: na <strong>estruturação de operações</strong>, modelando veículos de funding e falando com investidores, e na <strong>regulação e risco</strong>, validando processos e metodologias dentro de um banco."
+           data-en="Business Administration student at <strong>ESPM</strong> with experience on both sides of credit: <strong>structuring deals</strong>, modeling funding vehicles and working with investors, and <strong>risk and regulation</strong>, validating processes and methodologies inside a bank.">Estudante de Administração na <strong>ESPM</strong>, com experiência dos dois lados do crédito: na <strong>estruturação de operações</strong>, modelando veículos de funding e falando com investidores, e na <strong>regulação e risco</strong>, validando processos e metodologias dentro de um banco.</p>
+
+        <div class="pillars">
+          <div class="pillar">
+            <h3>Structured Credit</h3>
+            <div class="where">Involt Holding</div>
+            <p data-pt="FIDCs, FIM 95 e FIP-IEs: modelagem, análise de carteiras de recebíveis, lastro, garantias e monitoramento dos fundos." data-en="FIDCs, FIM 95 and FIP-IE funds: modeling, receivables portfolio analysis, collateral, backing and fund monitoring.">FIDCs, FIM 95 e FIP-IEs: modelagem, análise de carteiras de recebíveis, lastro, garantias e monitoramento dos fundos.</p>
+          </div>
+          <div class="pillar">
+            <h3>DCM</h3>
+            <div class="where">Involt Holding</div>
+            <p data-pt="Notas comerciais, emissões de dívida e Project Finance (solar e telecom), com roadshows e precificação por benchmarking." data-en="Commercial notes, debt issuances and project finance (solar and telecom), with roadshows and benchmark-based pricing.">Notas comerciais, emissões de dívida e Project Finance (solar e telecom), com roadshows e precificação por benchmarking.</p>
+          </div>
+          <div class="pillar">
+            <h3>Risk &amp; Regulation</h3>
+            <div class="where">Management Solutions</div>
+            <p data-pt="Implementação da RC18 em banco de grande porte: processos, metodologias de cálculo e reports regulatórios." data-en="RC18 implementation at a large bank: processes, calculation methodologies and regulatory reports.">Implementação da RC18 em banco de grande porte: processos, metodologias de cálculo e reports regulatórios.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 EXPERIÊNCIA -->
+<section id="experiencia">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num" data-pt="02 — Experiência" data-en="02 — Experience">02 — Experiência</div>
+      <h2 data-pt="Experiência profissional" data-en="Professional experience">Experiência profissional</h2>
+    </div>
+
+    <div class="role">
+      <div class="when"><span data-pt="Out 2026 — Presente" data-en="Oct 2026 — Present">Out 2026 — Presente</span><br>São Paulo<br><span class="now" data-pt="Atual" data-en="Current">Atual</span></div>
+      <div>
+        <div class="firm">Management Solutions</div>
+        <div class="title">Business Consultant</div>
+        <ul>
+          <li data-pt="Implementação da RC18 em banco de grande porte, cobrindo todos os reports regulatórios da norma." data-en="RC18 implementation at a large bank, covering every regulatory report required by the rule.">Implementação da RC18 em banco de grande porte, cobrindo todos os reports regulatórios da norma.</li>
+          <li data-pt="Validação de processos, metodologias de cálculo e reports, com proposição de planos de melhoria." data-en="Validation of processes, calculation methodologies and reports, proposing improvement plans.">Validação de processos, metodologias de cálculo e reports, com proposição de planos de melhoria.</li>
+          <li data-pt="Interface com as áreas de risco, finanças e TI do banco." data-en="Working across the bank's risk, finance and IT teams.">Interface com as áreas de risco, finanças e TI do banco.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="when"><span data-pt="Ago 2025 — Out 2026" data-en="Aug 2025 — Oct 2026">Ago 2025 — Out 2026</span><br>São Paulo</div>
+      <div>
+        <div class="firm">Involt Holding</div>
+        <div class="title">Structured Finance &amp; Investor Relations</div>
+
+        <div class="sub" data-pt="Estruturação e crédito" data-en="Structuring &amp; credit">Estruturação e crédito</div>
+        <ul>
+          <li data-pt="Estruturação e diligência de 3 FIDCs, 1 FIM 95 e 1 Nota Comercial, incluindo as agendas regulatórias dos fundos." data-en="Structuring and due diligence of 3 FIDCs, 1 FIM 95 fund and 1 commercial note, including the funds' regulatory workstreams.">Estruturação e diligência de 3 FIDCs, 1 FIM 95 e 1 Nota Comercial, incluindo as agendas regulatórias dos fundos.</li>
+          <li data-pt="Análise de carteiras de recebíveis, inclusive de crédito white label: taxas, inadimplência, recompras e resoluções." data-en="Receivables portfolio analysis, including a white-label credit book: rates, delinquency, repurchases and resolutions.">Análise de carteiras de recebíveis, inclusive de crédito white label: taxas, inadimplência, recompras e resoluções.</li>
+          <li data-pt="Análise de garantias e verificação de lastro das operações." data-en="Collateral analysis and verification of underlying assets.">Análise de garantias e verificação de lastro das operações.</li>
+        </ul>
+
+        <div class="sub" data-pt="Modelagem e monitoramento" data-en="Modeling &amp; monitoring">Modelagem e monitoramento</div>
+        <ul>
+          <li data-pt="Modelos financeiros de empresas e veículos (FIDCs, FIP-IEs, FIM 95, SPEs e dívidas estruturadas): fluxo de caixa, debt schedules, cenários e stress test." data-en="Financial models for companies and vehicles (FIDCs, FIP-IEs, FIM 95, SPVs and structured debt): cash flow, debt schedules, scenarios and stress tests.">Modelos financeiros de empresas e veículos (FIDCs, FIP-IEs, FIM 95, SPEs e dívidas estruturadas): fluxo de caixa, debt schedules, cenários e stress test.</li>
+          <li data-pt="Monitoramento de performance, liquidez, rentabilidade e caixa dos fundos, controle das cessões diárias e dos pedidos de aporte dos FIDCs, e reports periódicos." data-en="Monitored fund performance, liquidity, returns and cash; controlled daily assignments and FIDC capital calls; produced periodic reports.">Monitoramento de performance, liquidez, rentabilidade e caixa dos fundos, controle das cessões diárias e dos pedidos de aporte dos FIDCs, e reports periódicos.</li>
+        </ul>
+
+        <div class="sub" data-pt="Mercado de capitais e RI" data-en="Capital markets &amp; IR">Mercado de capitais e RI</div>
+        <ul>
+          <li data-pt="Relacionamento com investidores institucionais (bancos, assets e gestoras) e materiais para investidores nacionais e internacionais." data-en="Relationships with institutional investors (banks and asset managers) and materials for domestic and international investors.">Relacionamento com investidores institucionais (bancos, assets e gestoras) e materiais para investidores nacionais e internacionais.</li>
+          <li data-pt="Suporte a roadshows e captações em emissões que superaram R$ 300 milhões, com benchmarking de taxas para precificação." data-en="Supported roadshows and fundraisings in issuances above R$ 300 million, with rate benchmarking for pricing.">Suporte a roadshows e captações em emissões que superaram R$ 300 milhões, com benchmarking de taxas para precificação.</li>
+          <li data-pt="Operações de Project Finance em energia solar e telecom." data-en="Project finance deals in solar energy and telecom.">Operações de Project Finance em energia solar e telecom.</li>
+        </ul>
+
+        <div class="sub" data-pt="Operações selecionadas" data-en="Selected transactions">Operações selecionadas</div>
+        <div class="tombs">
+          <div class="tomb"><div class="t-type" data-pt="Recebíveis" data-en="Receivables">Recebíveis</div><div class="t-main">3 FIDCs</div><div class="t-foot" data-pt="Estruturação" data-en="Structuring">Estruturação</div></div>
+          <div class="tomb"><div class="t-type" data-pt="Fundo" data-en="Fund">Fundo</div><div class="t-main">FIM 95</div><div class="t-foot" data-pt="Estruturação" data-en="Structuring">Estruturação</div></div>
+          <div class="tomb"><div class="t-type">DCM</div><div class="t-main" data-pt="Nota Comercial" data-en="Commercial Note">Nota Comercial</div><div class="t-foot" data-pt="Estruturação" data-en="Structuring">Estruturação</div></div>
+          <div class="tomb"><div class="t-type">Project Finance</div><div class="t-main" data-pt="Energia Solar" data-en="Solar Energy">Energia Solar</div><div class="t-foot" data-pt="Análise e captação" data-en="Analysis &amp; funding">Análise e captação</div></div>
+          <div class="tomb"><div class="t-type">Project Finance</div><div class="t-main">Telecom</div><div class="t-foot" data-pt="Análise e captação" data-en="Analysis &amp; funding">Análise e captação</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="when"><span data-pt="Jul 2026" data-en="Jul 2026">Jul 2026</span><br>São Paulo</div>
+      <div>
+        <div class="firm">C6 Bank</div>
+        <div class="title" data-pt="Summer Intern · C6 Auto (EGV)" data-en="Summer Intern · C6 Auto (Auto Equity Loans)">Summer Intern · C6 Auto (EGV)</div>
+        <ul>
+          <li data-pt="Crédito bancário no Empréstimo com Garantia Veicular: originação e performance de um produto com garantia real." data-en="Bank credit in auto equity loans: origination and performance of a secured lending product.">Crédito bancário no Empréstimo com Garantia Veicular: originação e performance de um produto com garantia real.</li>
+          <li data-pt="Estratégia de produto e análises de Analytics e BI sobre o funil de originação e os canais comerciais." data-en="Product strategy and analytics/BI work on the origination funnel and sales channels.">Estratégia de produto e análises de Analytics e BI sobre o funil de originação e os canais comerciais.</li>
+          <li data-pt="Iniciativas de eficiência operacional e melhoria da jornada de originação." data-en="Operational efficiency initiatives and improvements to the origination journey.">Iniciativas de eficiência operacional e melhoria da jornada de originação.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="when"><span data-pt="Set 2023 — Jun 2024" data-en="Sep 2023 — Jun 2024">Set 2023 — Jun 2024</span><br>São Paulo</div>
+      <div>
+        <div class="firm">ESPM Social</div>
+        <div class="title" data-pt="Consultor · Membro do Profissão Social" data-en="Consultant · Profissão Social member">Consultor · Membro do Profissão Social</div>
+        <ul>
+          <li data-pt="Consultoria para ONGs: organização dos dados financeiros, recomendações de captação e de governança apresentadas às lideranças." data-en="Consulting for NGOs: organized financial data and presented fundraising and governance recommendations to leadership.">Consultoria para ONGs: organização dos dados financeiros, recomendações de captação e de governança apresentadas às lideranças.</li>
+          <li data-pt="Aulas e workshops de finanças pessoais, gestão e carreira, além da organização de eventos na faculdade." data-en="Taught classes and workshops on personal finance, management and careers, and organized campus events.">Aulas e workshops de finanças pessoais, gestão e carreira, além da organização de eventos na faculdade.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 PROJETOS -->
+<section id="projetos">
+<style>
+  .feat{border:1px solid var(--rule-2);background:var(--surface);padding:36px 32px}
+  .feat-top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+  .tagline{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .feat h3{font-family:"EB Garamond",serif;font-weight:400;font-size:clamp(26px,3.2vw,34px);line-height:1.12;margin:10px 0 6px}
+  .feat .who{font-size:13px;color:var(--muted)}
+  .verdict{border:1px solid var(--gold);color:var(--gold);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:8px 14px;white-space:nowrap}
+  .feat p.desc{color:var(--text-2);margin:22px 0 0;max-width:760px}
+  .mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);margin-top:28px}
+  .mini div{padding:16px 16px 0 0}
+  .mini div + div{padding-left:16px;border-left:1px solid var(--rule)}
+  .mini b{display:block;font-family:"EB Garamond",serif;font-weight:400;font-size:26px;white-space:nowrap}
+  .mini span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+  .ff{margin-top:36px}
+  .ff-title{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .ff-rows{position:relative}
+  .ff-row{display:grid;grid-template-columns:200px 1fr 110px;gap:16px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px}
+  .ff-row .lbl{color:var(--text-2)}
+  .ff-row .val{text-align:right;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .track{position:relative;height:14px}
+  .bar{position:absolute;top:0;height:14px;background:linear-gradient(90deg,#3d4a5f,#5b6a82)}
+  .bar.pt{width:6px;margin-left:-3px;background:var(--text-2)}
+  .mid{position:absolute;top:-3px;width:2px;height:20px;background:var(--text);margin-left:-1px}
+  .mkt{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed var(--gold)}
+  .mkt-lbl{position:absolute;top:-22px;transform:translateX(-100%);padding-right:6px;font-size:11px;color:var(--gold);white-space:nowrap}
+  .ff-axis{display:grid;grid-template-columns:200px 1fr 110px;gap:16px;font-size:11px;color:var(--muted);padding-top:6px}
+  .ff-axis .ticks{display:flex;justify-content:space-between}
+  .links-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+  .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+  .pcard{border:1px solid var(--rule-2);padding:26px 22px;display:flex;flex-direction:column}
+  .pcard h3{font-family:"EB Garamond",serif;font-weight:400;font-size:23px;line-height:1.15;margin:10px 0 12px}
+  .pcard p{color:var(--text-2);font-size:14.5px;flex:1}
+  .pcard .foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--rule-2);font-size:12px;color:var(--gold);letter-spacing:.04em}
+  .pcard .foot.lock{color:var(--muted)}
+  @media (max-width:860px){
+    .mini{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .mini div,.mini div + div{padding:14px 12px 0 0;border-left:0}
+    .ff-row,.ff-axis{grid-template-columns:1fr 70px;gap:8px}
+    .ff-row .lbl{grid-column:1 / -1}
+    .ff-axis span:first-child{display:none}
+    .pgrid{grid-template-columns:1fr}
+    .feat{padding:26px 20px}
+  }
+</style>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num" data-pt="03 — Projetos" data-en="03 — Projects">03 — Projetos</div>
+      <h2 data-pt="Modelagem e valuation" data-en="Modeling &amp; valuation">Modelagem e valuation</h2>
+    </div>
+
+    <div class="feat">
+      <div class="feat-top">
+        <div>
+          <div class="tagline" data-pt="Valuation · ESPM · 2026" data-en="Valuation · ESPM · 2026">Valuation · ESPM · 2026</div>
+          <h3 data-pt="Track &amp; Field (TFCO4): vale comprar 100% da companhia?" data-en="Track &amp; Field (TFCO4): is buying 100% of the company worth it?">Track &amp; Field (TFCO4): vale comprar 100% da companhia?</h3>
+          <div class="who" data-pt="Com Gabriella Montoro e Rafael Cyrillo · Valuation de Projetos" data-en="With Gabriella Montoro and Rafael Cyrillo · Project Valuation course">Com Gabriella Montoro e Rafael Cyrillo · Valuation de Projetos</div>
+        </div>
+        <div class="verdict" data-pt="Recomendação: não adquirir" data-en="Recommendation: do not acquire">Recomendação: não adquirir</div>
+      </div>
+      <p class="desc" data-pt="Modelo completo de FCD (FCFF de 2026 a 2036) com DRE, balanço e DFC projetados, WACC por CAPM, tratamento de IFRS 16, sensibilidade WACC × g, cenários e verificação por múltiplos de cinco pares da B3. Conclusão: o caixa justifica R$ 963 mi, 52% abaixo do valor de mercado de R$ 1,99 bi, e nenhum cenário alcança o preço."
+         data-en="Full DCF model (FCFF 2026–2036) with projected income statement, balance sheet and cash flow, CAPM-based WACC, IFRS 16 treatment, WACC × g sensitivity, scenarios and a cross-check against five listed peers. Conclusion: cash flows justify R$ 963m, 52% below the R$ 1.99bn market value, and no scenario reaches the price.">Modelo completo de FCD (FCFF de 2026 a 2036) com DRE, balanço e DFC projetados, WACC por CAPM, tratamento de IFRS 16, sensibilidade WACC × g, cenários e verificação por múltiplos de cinco pares da B3. Conclusão: o caixa justifica R$ 963 mi, 52% abaixo do valor de mercado de R$ 1,99 bi, e nenhum cenário alcança o preço.</p>
+
+      <div class="mini">
+        <div><b>R$ 963 mi</b><span data-pt="Equity value (FCD)" data-en="Equity value (DCF)">Equity value (FCD)</span></div>
+        <div><b>(52%)</b><span data-pt="vs. valor de mercado" data-en="vs. market value">vs. valor de mercado</span></div>
+        <div><b>18,17%</b><span>WACC</span></div>
+        <div><b>5,6%</b><span data-pt="g na perpetuidade" data-en="Terminal growth">g na perpetuidade</span></div>
+      </div>
+
+      <div class="ff">
+        <div class="ff-title" data-pt="Football field · equity value por método (R$ mi)" data-en="Football field · equity value by method (R$ m)">Football field · equity value por método (R$ mi)</div>
+        <div class="ff-rows" id="ff"></div>
+        <div class="ff-axis"><span></span><div class="ticks"><span>0</span><span>600</span><span>1.200</span><span>1.800</span><span>2.400</span></div><span></span></div>
+      </div>
+
+      <div class="links-row">
+        <a class="btn solid" href="projetos/tfco4-valuation.pdf" target="_blank" rel="noopener" data-pt="Ver apresentação (PDF)" data-en="View presentation (PDF)">Ver apresentação (PDF)</a>
+        <a class="btn" href="projetos/tfco4-modelo.xlsx" download data-pt="Baixar modelo (Excel)" data-en="Download model (Excel)">Baixar modelo (Excel)</a>
+      </div>
+    </div>
+
+    <div class="pgrid">
+      <div class="pcard">
+        <div class="tagline" data-pt="Wealth Management · C6 Bank &amp; ESPM" data-en="Wealth Management · C6 Bank &amp; ESPM">Wealth Management · C6 Bank &amp; ESPM</div>
+        <h3 data-pt="Carteira para uma família de R$ 22 milhões" data-en="Portfolio for a R$ 22 million family">Carteira para uma família de R$ 22 milhões</h3>
+        <p data-pt="Case com reconhecimento do C6 Bank: suitability, objetivo e restrições do cliente (perda máxima de 10% ao ano e dois anos de liquidez) e realocação de uma carteira 100% CDI em renda fixa, multimercados, FIIs, ações, internacional e ouro. No backtest de 2020 a 2024, nenhum ano violou o limite de perda."
+           data-en="Case recognized by C6 Bank: client suitability, goals and constraints (10% maximum annual loss, two years of liquidity) and reallocation of a 100% CDI portfolio into fixed income, hedge funds, REITs, equities, international and gold. In the 2020–2024 backtest, no year breached the loss limit.">Case com reconhecimento do C6 Bank: suitability, objetivo e restrições do cliente (perda máxima de 10% ao ano e dois anos de liquidez) e realocação de uma carteira 100% CDI em renda fixa, multimercados, FIIs, ações, internacional e ouro. No backtest de 2020 a 2024, nenhum ano violou o limite de perda.</p>
+        <div class="foot" data-pt="Alocação · suitability · backtest" data-en="Allocation · suitability · backtest">Alocação · suitability · backtest</div>
+      </div>
+      <div class="pcard">
+        <div class="tagline" data-pt="Structured Finance · Infraestrutura" data-en="Structured Finance · Infrastructure">Structured Finance · Infraestrutura</div>
+        <h3 data-pt="FIP-IE financiando uma SPE de infraestrutura" data-en="FIP-IE fund financing an infrastructure SPV">FIP-IE financiando uma SPE de infraestrutura</h3>
+        <p data-pt="Modelo mensal integrado em três camadas: projeção da SPE, empréstimo do fundo à SPE indexado a CDI e IPCA, e fluxo do FIP-IE com custos de estruturação, oferta, administração e gestão, até a TIR do sponsor."
+           data-en="Integrated monthly model in three layers: SPV projections, the fund's CDI/IPCA-linked loan to the SPV, and the FIP-IE cash flow with structuring, offering, administration and management costs, down to the sponsor IRR.">Modelo mensal integrado em três camadas: projeção da SPE, empréstimo do fundo à SPE indexado a CDI e IPCA, e fluxo do FIP-IE com custos de estruturação, oferta, administração e gestão, até a TIR do sponsor.</p>
+        <div class="foot lock" data-pt="Operação real · modelo confidencial" data-en="Live deal · model confidential">Operação real · modelo confidencial</div>
+      </div>
+      <div class="pcard">
+        <div class="tagline">Project Finance · Telecom</div>
+        <h3 data-pt="Rollout de torres financiado por FIDC" data-en="Tower rollout funded through an FIDC">Rollout de torres financiado por FIDC</h3>
+        <p data-pt="Modelo de implantação de sites por região, com capex e receita de locação por site, impostos e opex indexados, financiado por FIDC com cotas mezanino e subordinada: subordinação mínima, custos do fundo e retorno por classe de cota."
+           data-en="Site-by-region rollout model with per-site capex and lease revenue, indexed taxes and opex, funded by an FIDC with mezzanine and subordinated quotas: minimum subordination, fund costs and return by quota class.">Modelo de implantação de sites por região, com capex e receita de locação por site, impostos e opex indexados, financiado por FIDC com cotas mezanino e subordinada: subordinação mínima, custos do fundo e retorno por classe de cota.</p>
+        <div class="foot lock" data-pt="Operação real · modelo confidencial" data-en="Live deal · model confidential">Operação real · modelo confidencial</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 FORMAÇÃO -->
+<section id="formacao">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num" data-pt="04 — Formação" data-en="04 — Education">04 — Formação</div>
+      <h2 data-pt="Formação, certificações e idiomas" data-en="Education, certifications &amp; languages">Formação, certificações e idiomas</h2>
+    </div>
+    <div class="body-grid">
+      <div></div>
+      <div class="cols">
+        <div class="col">
+          <h3 data-pt="Educação" data-en="Education">Educação</h3>
+          <div class="item"><b>ESPM</b><span data-pt="Bacharelado em Administração de Empresas · 2023 — 2028" data-en="B.A. Business Administration · 2023 — 2028">Bacharelado em Administração de Empresas · 2023 — 2028</span></div>
+          <div class="item"><b>LSI Education · Brisbane</b><span data-pt="Curso de inglês e imersão · 2024 — 2025" data-en="English course &amp; immersion · 2024 — 2025">Curso de inglês e imersão · 2024 — 2025</span></div>
+          <div class="gap"></div>
+          <h3 data-pt="Reconhecimento" data-en="Recognition">Reconhecimento</h3>
+          <div class="item"><b data-pt="Case de Wealth Management" data-en="Wealth Management Case">Case de Wealth Management</b><span>C6 Bank &amp; ESPM</span></div>
+        </div>
+        <div class="col">
+          <h3 data-pt="Certificações" data-en="Certifications">Certificações</h3>
+          <div class="item"><b>FIDC</b><span>Anbima</span></div>
+          <div class="item"><b data-pt="Excel Avançado" data-en="Advanced Excel">Excel Avançado</b><span>Financial modeling · VBA</span></div>
+          <div class="item"><b>CEFR C1+</b><span data-pt="Proficiência em inglês" data-en="English proficiency">Proficiência em inglês</span></div>
+          <div class="gap"></div>
+          <h3 data-pt="Idiomas" data-en="Languages">Idiomas</h3>
+          <div class="item"><b data-pt="Português · Inglês" data-en="Portuguese · English">Português · Inglês</b><span data-pt="Nativo · Fluente" data-en="Native · Fluent">Nativo · Fluente</span></div>
+          <div class="item"><b data-pt="Espanhol" data-en="Spanish">Espanhol</b><span data-pt="Intermediário" data-en="Intermediate">Intermediário</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="contact">
+  <div class="wrap">
+    <div class="sec-num" data-pt="05 — Contato" data-en="05 — Contact">05 — Contato</div>
+    <h2 data-pt="Vamos conversar." data-en="Let's talk.">Vamos conversar.</h2>
+    <p data-pt="Aberto a conversas sobre crédito estruturado, DCM e risco, em bancos e gestoras." data-en="Open to conversations about structured credit, DCM and risk, at banks and asset managers.">Aberto a conversas sobre crédito estruturado, DCM e risco, em bancos e gestoras.</p>
+    <div class="actions">
+      <a class="btn solid" href="mailto:henrique.cord7@gmail.com">henrique.cord7@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/henriqueholtz-93282a265" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y"></span> Henrique Holtz</span>
+    <span>São Paulo, Brasil</span>
+  </div>
+</footer>
+
+<script>
+{
+  document.getElementById('y').textContent = new Date().getFullYear();
+  let lang = 'pt';
+  const btn = document.getElementById('langBtn');
+  const ffRows = [
+    {pt:'FCD: WACC × g', en:'DCF: WACC × g', lo:873, hi:1077, c:963},
+    {pt:'FCD: cenários', en:'DCF: scenarios', lo:532, hi:1583, c:963},
+    {pt:'EV/EBITDA (6,2x)', en:'EV/EBITDA (6.2x)', pt1:1646},
+    {pt:'P/L (8,3x)', en:'P/E (8.3x)', pt1:1337}
+  ];
+  const MAX = 2400, MKT = 1994, pc = v => (v / MAX * 100) + '%';
+  const fmt = v => v.toLocaleString('pt-BR');
+  const ffEl = document.getElementById('ff');
+  const drawFF = () => {
+    ffEl.innerHTML = ffRows.map(r => {
+      const label = r[lang] || r.pt;
+      const track = r.pt1
+        ? `<div class="bar pt" style="left:${pc(r.pt1)}"></div>`
+        : `<div class="bar" style="left:${pc(r.lo)};width:${pc(r.hi - r.lo)}"></div><div class="mid" style="left:${pc(r.c)}"></div>`;
+      const val = r.pt1 ? fmt(r.pt1) : fmt(r.lo) + '–' + fmt(r.hi);
+      return `<div class="ff-row"><span class="lbl">${label}</span><div class="track">${track}</div><span class="val">${val}</span></div>`;
+    }).join('');
+    const first = ffEl.querySelector('.track');
+    const rowsBox = ffEl.getBoundingClientRect(), tb = first.getBoundingClientRect();
+    const x = tb.left - rowsBox.left + tb.width * MKT / MAX;
+    const mk = lang === 'pt' ? 'Mercado: R$ 1.994 mi' : 'Market: R$ 1,994m';
+    ffEl.insertAdjacentHTML('beforeend', `<div class="mkt" style="left:${x}px"><span class="mkt-lbl">${mk}</span></div>`);
+  };
+  drawFF();
+  const ffRo = new ResizeObserver(drawFF); ffRo.observe(ffEl);
+
+  btn.addEventListener('click', () => {
+    lang = lang === 'pt' ? 'en' : 'pt';
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    document.querySelectorAll('[data-' + lang + ']').forEach(el => { el.innerHTML = el.getAttribute('data-' + lang); });
+    btn.textContent = lang === 'pt' ? 'EN' : 'PT';
+    drawFF();
+  });
+}
+</script>
+</body>
+</html>
