@@ -295,12 +295,15 @@
   .ff-axis .ticks{display:flex;justify-content:space-between}
   .links-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 
-  .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+  .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
   .pcard{border:1px solid var(--rule-2);padding:26px 22px;display:flex;flex-direction:column}
   .pcard h3{font-family:"EB Garamond",serif;font-weight:400;font-size:23px;line-height:1.15;margin:10px 0 12px}
   .pcard p{color:var(--text-2);font-size:14.5px;flex:1}
   .pcard .foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--rule-2);font-size:12px;color:var(--gold);letter-spacing:.04em}
   .pcard .foot.lock{color:var(--muted)}
+  .pcard .dl{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+  .pcard .dl a{color:var(--text);border-bottom:1px solid var(--gold);padding-bottom:1px;white-space:nowrap}
+  .pcard .dl a:hover{color:var(--gold)}
   @media (max-width:860px){
     .mini{grid-template-columns:repeat(2,minmax(0,1fr))}
     .mini div,.mini div + div{padding:14px 12px 0 0;border-left:0}
@@ -354,7 +357,14 @@
         <h3 data-pt="Carteira para uma família de R$ 22 milhões" data-en="Portfolio for a R$ 22 million family">Carteira para uma família de R$ 22 milhões</h3>
         <p data-pt="Case com reconhecimento do C6 Bank: suitability, objetivo e restrições do cliente (perda máxima de 10% ao ano e dois anos de liquidez) e realocação de uma carteira 100% CDI em renda fixa, multimercados, FIIs, ações, internacional e ouro. No backtest de 2020 a 2024, nenhum ano violou o limite de perda."
            data-en="Case recognized by C6 Bank: client suitability, goals and constraints (10% maximum annual loss, two years of liquidity) and reallocation of a 100% CDI portfolio into fixed income, hedge funds, REITs, equities, international and gold. In the 2020–2024 backtest, no year breached the loss limit.">Case com reconhecimento do C6 Bank: suitability, objetivo e restrições do cliente (perda máxima de 10% ao ano e dois anos de liquidez) e realocação de uma carteira 100% CDI em renda fixa, multimercados, FIIs, ações, internacional e ouro. No backtest de 2020 a 2024, nenhum ano violou o limite de perda.</p>
-        <div class="foot" data-pt="Alocação · suitability · backtest" data-en="Allocation · suitability · backtest">Alocação · suitability · backtest</div>
+        <div class="foot dl"><span data-pt="Alocação · suitability · backtest" data-en="Allocation · suitability · backtest">Alocação · suitability · backtest</span><a href="projetos/c6-case-wealth-management.pdf" target="_blank" rel="noopener" data-pt="Ver deck (PDF) ↗" data-en="View deck (PDF) ↗">Ver deck (PDF) ↗</a></div>
+      </div>
+      <div class="pcard">
+        <div class="tagline" data-pt="Finanças corporativas · ESPM" data-en="Corporate finance · ESPM">Finanças corporativas · ESPM</div>
+        <h3 data-pt="Tech Nutri: viabilidade e escolha entre projetos" data-en="Tech Nutri: feasibility and project selection">Tech Nutri: viabilidade e escolha entre projetos</h3>
+        <p data-pt="DCF de um investimento de R$ 800 mil em oito anos, com DRE, capital de giro e capex projetados. O VPL é positivo a 8% e 12% e fica negativo a 16%. Na comparação com um segundo projeto mais arriscado, descontado a 20%, o projeto A se mostra mais rentável."
+           data-en="DCF of an R$ 800k investment over eight years, with projected income statement, working capital and capex. NPV is positive at 8% and 12% and turns negative at 16%. Against a second, riskier project discounted at 20%, project A comes out as the better choice.">DCF de um investimento de R$ 800 mil em oito anos, com DRE, capital de giro e capex projetados. O VPL é positivo a 8% e 12% e fica negativo a 16%. Na comparação com um segundo projeto mais arriscado, descontado a 20%, o projeto A se mostra mais rentável.</p>
+        <div class="foot dl"><span data-pt="DCF · VPL · cenários" data-en="DCF · NPV · scenarios">DCF · VPL · cenários</span><a href="projetos/tech-nutri-modelo.xlsx" download data-pt="Baixar modelo (Excel) ↓" data-en="Download model (Excel) ↓">Baixar modelo (Excel) ↓</a></div>
       </div>
       <div class="pcard">
         <div class="tagline" data-pt="Structured Finance · Infraestrutura" data-en="Structured Finance · Infrastructure">Structured Finance · Infraestrutura</div>
